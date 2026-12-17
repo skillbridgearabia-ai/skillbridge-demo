@@ -9,7 +9,10 @@ app.use(express.static(path.join(__dirname)));
 // Password check endpoint
 app.post('/api/auth', (req, res) => {
   const { password } = req.body;
-  const DEMO_PASSWORD = process.env.DEMO_PASSWORD || 'vision2030';
+  const DEMO_PASSWORD = process.env.DEMO_PASSWORD;
+  if (!DEMO_PASSWORD) {
+    return res.status(503).json({ ok: false, error: 'Demo access is not configured' });
+  }
   if (password === DEMO_PASSWORD) {
     res.json({ ok: true });
   } else {
@@ -23,5 +26,4 @@ app.get('*', (req, res) => {
 
 app.listen(port, () => {
   console.log(`SkillBridge Arabia Demo on port ${port}`);
-  console.log(`Password: ${process.env.DEMO_PASSWORD || 'vision2030'}`);
 });
