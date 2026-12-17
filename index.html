@@ -427,7 +427,7 @@ body.ar .mw.user .m-lbl{text-align:left;}
   <div class="gate-card">
     <div class="gate-logo">Skill<em>Bridge</em> Arabia</div>
     <div class="gate-sub">GCC Workforce Training Platform</div>
-    <div class="gate-title" id="gate-title">Demo Access</div>
+    <div class="gate-title" id="gate-title">Demo Access — Sample Data</div>
     <div class="gate-desc" id="gate-desc">Enter the demo password to access the platform.</div>
     <input type="password" class="gate-input" id="gate-input" placeholder="Enter password" onkeypress="if(event.key==='Enter')checkPass()">
     <div class="gate-error" id="gate-error">Incorrect password. Please try again.</div>
@@ -437,7 +437,6 @@ body.ar .mw.user .m-lbl{text-align:left;}
       <div class="gate-demo-btns">
         <div class="gate-demo-btn" onclick="quickLogin('worker')">&#128104; Worker View</div>
         <div class="gate-demo-btn" onclick="quickLogin('business')">&#127970; Business View</div>
-        <div class="gate-demo-btn" onclick="quickLogin('admin')">&#9881;&#65039; Admin View</div>
       </div>
     </div>
   </div>
@@ -609,7 +608,7 @@ async function checkPass(){
     else{err.classList.add("show");btn.disabled=false;btn.textContent="Access Platform \u2192";}
   }
 }
-function quickLogin(role){login(role);}
+function quickLogin(role){if(role!=='worker'&&role!=='business')return;login(role);}
 function login(role){
   currentUser={...USERS[role]};
   document.getElementById("gate").style.display="none";
