@@ -426,12 +426,12 @@ body.ar .mw.user .m-lbl{text-align:left;}
   <div class="gate-grid"></div>
   <div class="gate-card">
     <div class="gate-logo">Skill<em>Bridge</em> Arabia</div>
-    <div class="gate-sub">GCC Workforce Training Platform</div>
+    <div class="gate-sub">Pilot demo with sample data only</div>
     <div class="gate-title" id="gate-title">Demo Access — Sample Data</div>
-    <div class="gate-desc" id="gate-desc">Enter the demo password to access the platform.</div>
+    <div class="gate-desc" id="gate-desc">Enter the demo password. All people and numbers in this demo are sample data.</div>
     <input type="password" class="gate-input" id="gate-input" placeholder="Enter password" onkeypress="if(event.key==='Enter')checkPass()">
     <div class="gate-error" id="gate-error">Incorrect password. Please try again.</div>
-    <button class="gate-btn" id="gate-btn" onclick="checkPass()">Access Platform &rarr;</button>
+    <button class="gate-btn" id="gate-btn" onclick="checkPass()">Open Demo &rarr;</button>
     <div class="gate-demos">
       <div class="gate-demos-title">Demo Accounts</div>
       <div class="gate-demo-btns">
@@ -469,7 +469,7 @@ body.ar .mw.user .m-lbl{text-align:left;}
     <div class="topbar">
       <div class="tb-title" id="tb-title">Dashboard</div>
       <div class="tb-right">
-        <div class="tb-live"><div class="tb-dot"></div><span id="live-ct">14 active learners</span></div>
+        <div class="tb-live"><div class="tb-dot"></div><span id="live-ct">Sample data</span></div>
         <div class="tb-time" id="tb-time"></div>
       </div>
     </div>
@@ -505,19 +505,19 @@ body.ar .mw.user .m-lbl{text-align:left;}
 <div class="overlay" id="cert-overlay">
   <div class="cert-paper">
     <button class="cert-close" onclick="closeCert()">&#10005;</button>
-    <div class="cert-ey">&#127942; Certificate of Achievement</div>
+    <div class="cert-ey">&#127942; Sample Completion Record</div>
     <div class="cert-h1">SkillBridge Arabia</div>
-    <div class="cert-origin">Kingdom of Saudi Arabia &middot; Vision 2030</div>
-    <div class="cert-presents" id="cert-presents">This certifies that</div>
+    <div class="cert-origin">Demo only. This is not an official certificate.</div>
+    <div class="cert-presents" id="cert-presents">Sample record for</div>
     <div class="cert-name" id="cert-name">Mohammad Rahman</div>
-    <div class="cert-body" id="cert-body">Has successfully completed the <strong>Barista Professional Program</strong>.</div>
+    <div class="cert-body" id="cert-body">Sample progress in the <strong>Barista Basics Pilot</strong>.</div>
     <div class="cert-sigs">
-      <div><div class="cert-sig-name">SkillBridge Arabia</div><div class="cert-sig-line"></div><div class="cert-sig-lbl">Platform Authority &middot; <span id="cert-date"></span></div></div>
+      <div><div class="cert-sig-name">SkillBridge Arabia</div><div class="cert-sig-line"></div><div class="cert-sig-lbl">SkillBridge Arabia pilot trainer &middot; <span id="cert-date"></span></div></div>
       <div style="text-align:center"><div class="cert-qr">&#11035;</div><div class="cert-id" id="cert-id">SBA-2026-XXXX</div></div>
-      <div style="text-align:right"><div class="cert-sig-name">HRDF Certified</div><div class="cert-sig-line" style="margin-left:auto"></div><div class="cert-sig-lbl">Human Resources Dev.</div></div>
+      <div style="text-align:right"><div class="cert-sig-name">Sample only</div><div class="cert-sig-line" style="margin-left:auto"></div><div class="cert-sig-lbl">No official certification</div></div>
     </div>
     <div class="cert-actions">
-      <button class="btn btn-gold" onclick="showToast('Certificate saved as PDF','ok');closeCert()">&#8681; Download PDF</button>
+      <button class="btn btn-gold" onclick="closeCert()">&#8681; Close Sample</button>
       <button class="btn btn-outline" onclick="closeCert()">Close</button>
     </div>
   </div>
@@ -528,8 +528,7 @@ body.ar .mw.user .m-lbl{text-align:left;}
 // USERS
 const USERS = {
   worker:{name:"Mohammad Rahman",email:"worker@demo.com",role:"worker",initials:"MR",portal:"workerPortal",progress:{barista:62},completedLessons:{barista:[0,1,2,3,4]}},
-  business:{name:"Al Baik Group",email:"business@demo.com",role:"business",initials:"AB",portal:"bizPortal",progress:{},completedLessons:{}},
-  admin:{name:"SBA Admin",email:"admin@demo.com",role:"admin",initials:"SA",portal:"adminPortal",progress:{},completedLessons:{}},
+  business:{name:"Sample Cafe Group",email:"business@demo.com",role:"business",initials:"AB",portal:"bizPortal",progress:{},completedLessons:{}},completedLessons:{}},
 };
 let currentUser=null, currentPage="dashboard", currentCourse=null;
 let currentSection=0, currentLesson=0;
@@ -539,14 +538,14 @@ let quizQ=0, quizAnswers=[], quizSel=null, quizSubmitted=false;
 // COURSES
 const COURSES = [
   {id:"barista",icon:"&#9749;",track:"Hospitality",
-   name:"Barista Professional Program",nameAr:"\u0628\u0631\u0646\u0627\u0645\u062c \u0627\u0644\u0628\u0627\u0631\u064a\u0633\u062a\u0627",
-   desc:"SCA-certified espresso, milk texturing, menu building and SFDA food safety.",
-   duration:"30h",lessons:12,cert:true,playable:true,
+   name:"Barista Basics Pilot",nameAr:"\u0628\u0631\u0646\u0627\u0645\u062c \u0627\u0644\u0628\u0627\u0631\u064a\u0633\u062a\u0627",
+   desc:"Espresso basics, milk texturing, menu basics and food safety basics.",
+   duration:"Pilot sample",lessons:9,cert:false,playable:true,
    sections:[
     {title:"Foundations",titleAr:"\u0627\u0644\u0623\u0633\u0627\u0633\u064a\u0627\u062a",lessons:[
       {title:"Welcome to SkillBridge",titleAr:"\u0645\u0631\u062d\u0628\u0627\u064b",dur:"8",icon:"&#128075;",
-       content:"<p>Welcome to the <strong>Barista Professional Program</strong> &mdash; the GCC&rsquo;s most comprehensive certified coffee training.</p><p>Over 12 lessons you will master espresso extraction, milk texturing, Arabic customer service, and Saudi food safety requirements.</p><ul><li>SCA-aligned curriculum</li><li>SFDA food safety included</li><li>Certificate on completion</li></ul>",
-       note:"Complete lessons in order. Progress saves automatically."},
+       content:"<p>Welcome to the <strong>Barista Basics Pilot</strong> &mdash; a pilot sample for coffee shop readiness.</p><p>In these sample lessons you will practise espresso extraction, milk texturing, Arabic customer service, and Saudi food safety requirements.</p><ul><li>Barista basics</li><li>Food safety basics</li><li>Trainer assessment in the pilot</li></ul>",
+       note:"Complete lessons in order. This demo does not save real progress."},
       {title:"Coffee Origins",titleAr:"\u0623\u0635\u0648\u0644 \u0627\u0644\u0642\u0647\u0648\u0629",dur:"14",icon:"&#127757;",
        content:"<p>Understanding origin gives you the language to describe flavour to customers.</p><ul><li><strong>Ethiopia:</strong> Blueberry, jasmine, wine notes</li><li><strong>Colombia:</strong> Caramel, red apple, mild acidity</li><li><strong>Brazil:</strong> Chocolate, nutty, low acidity</li><li><strong>Yemen:</strong> Dried fruit, earthy, wine</li></ul>",
        note:"Saudi customers often ask about coffee origins. Being able to explain this builds trust."},
@@ -567,27 +566,27 @@ const COURSES = [
       {title:"Customer Service in Arabic",titleAr:"\u062e\u062f\u0645\u0629 \u0627\u0644\u0639\u0645\u0644\u0627\u0621",dur:"20",icon:"&#128483;&#65039;",
        content:"<p><strong>Essential greetings:</strong></p><ul><li>\u0645\u0631\u062d\u0628\u0627\u064b (Marhaba) &mdash; Hello</li><li>\u0623\u0647\u0644\u0627\u064b \u0648\u0633\u0647\u0644\u0627\u064b (Ahlan wa sahlan) &mdash; Welcome</li><li>\u0634\u0643\u0631\u0627\u064b (Shukran) &mdash; Thank you</li><li>\u0645\u0646 \u0641\u0636\u0644\u0643 (Min fadlak) &mdash; Please</li></ul>",
        note:"Staff who speak Arabic score 40% higher in Saudi satisfaction surveys."},
-      {title:"SFDA Food Safety",titleAr:"\u0633\u0644\u0627\u0645\u0629 \u0627\u0644\u063a\u0630\u0627\u0621",dur:"18",icon:"&#128737;&#65039;",
+      {title:"Food Safety Basics",titleAr:"\u0633\u0644\u0627\u0645\u0629 \u0627\u0644\u063a\u0630\u0627\u0621",dur:"18",icon:"&#128737;&#65039;",
        content:"<p><strong>The 4 Cs:</strong></p><ul><li><strong>Clean</strong> &mdash; Wash hands 20 seconds, every time</li><li><strong>Cook</strong> &mdash; Milk must reach 72&deg;C+</li><li><strong>Chill</strong> &mdash; Keep dairy below 5&deg;C</li><li><strong>Cross-contamination</strong> &mdash; Separate allergen areas</li></ul>",
-       note:"SFDA violations can result in SAR 10,000 fine. Take this seriously."},
+       note:"Follow your employer food safety rules and official health certificate process."},
     ]},
     {title:"Final Exam",titleAr:"\u0627\u0644\u0627\u062e\u062a\u0628\u0627\u0631 \u0627\u0644\u0646\u0647\u0627\u0626\u064a",isExam:true,lessons:[
-      {title:"Barista Certification Exam",titleAr:"\u0627\u0645\u062a\u062d\u0627\u0646 \u0627\u0644\u0628\u0627\u0631\u064a\u0633\u062a\u0627",dur:"20",icon:"&#127942;",isExam:true},
+      {title:"Barista Knowledge Check",titleAr:"\u0627\u0645\u062a\u062d\u0627\u0646 \u0627\u0644\u0628\u0627\u0631\u064a\u0633\u062a\u0627",dur:"20",icon:"&#127942;",isExam:true},
     ]},
    ],
    questions:[
-    {q:"What is the golden ratio for espresso?",opts:["10g in, 20g out, 15s","18g in, 36g out, 25-30s","25g in, 50g out, 45s","5g in, 15g out, 60s"],ans:1,fb:"18g in, 36g out in 25-30 seconds is the SCA gold standard."},
+    {q:"What is the golden ratio for espresso?",opts:["10g in, 20g out, 15s","18g in, 36g out, 25-30s","25g in, 50g out, 45s","5g in, 15g out, 60s"],ans:1,fb:"18g in, 36g out in 25-30 seconds is a common starting recipe."},
     {q:"At what temperature should milk be steamed?",opts:["40-45°C","50-55°C","60-65°C","80-90°C"],ans:2,fb:"60-65°C creates perfect microfoam without scalding."},
     {q:"Which country produces coffee with blueberry notes?",opts:["Brazil","Colombia","Ethiopia","Yemen"],ans:2,fb:"Ethiopian coffee (especially Yirgacheffe) is famous for fruity, floral notes."},
     {q:"What does SFDA stand for?",opts:["Saudi Food and Drink Agency","Saudi Food and Drug Authority","Saudi Federal Development Authority","Saudi Finance Administration"],ans:1,fb:"Saudi Food and Drug Authority (SFDA) regulates all food safety in the Kingdom."},
     {q:"How do you say 'Thank you' in Arabic?",opts:["\u0645\u0631\u062d\u0628\u0627","\u0634\u0643\u0631\u0627\u064b","\u0645\u0646 \u0641\u0636\u0644\u0643","\u0623\u0647\u0644\u0627\u064b"],ans:1,fb:"\u0634\u0643\u0631\u0627\u064b (Shukran) means Thank you."},
-    {q:"What is the maximum oil temperature for deep frying per SFDA?",opts:["150°C","180°C","200°C","220°C"],ans:1,fb:"SFDA recommends a maximum of 180°C for frying to prevent harmful compounds."},
+    {q:"What is the maximum oil temperature used in this sample lesson?",opts:["150°C","180°C","200°C","220°C"],ans:1,fb:"This sample lesson uses 180°C as a maximum. Always follow workplace rules."},
     {q:"Which milk alternative requires a lower steaming temperature?",opts:["Full-fat dairy","Semi-skimmed","Oat milk","None — all the same"],ans:2,fb:"Oat milk proteins denature faster — steam to 58°C instead of 65°C."},
    ]
   },
-  {id:"arabic",icon:"&#128483;&#65039;",track:"Language",name:"Arabic for Hospitality",nameAr:"\u0627\u0644\u0639\u0631\u0628\u064a\u0629 \u0644\u0644\u0636\u064a\u0627\u0641\u0629",desc:"Essential Arabic for greetings, taking orders, handling complaints and emergencies.",duration:"15h",lessons:8,cert:true,playable:false},
-  {id:"frontliner",icon:"&#11088;",track:"Service Excellence",name:"Front Liner Excellence",nameAr:"\u062a\u0645\u064a\u0632 \u0645\u0648\u0638\u0641\u064a \u0627\u0644\u0627\u0633\u062a\u0642\u0628\u0627\u0644",desc:"Vision 2030 service standards, upselling, conflict resolution and hospitality ratings.",duration:"20h",lessons:10,cert:true,playable:false},
-  {id:"workplace",icon:"&#128188;",track:"Rights & Safety",name:"GCC Workplace Readiness",nameAr:"\u0627\u0644\u0627\u0633\u062a\u0639\u062f\u0627\u062f \u0644\u0628\u064a\u0626\u0629 \u0627\u0644\u0639\u0645\u0644",desc:"Saudi Labour Law, GOSI, workplace rights, safety and documentation.",duration:"10h",lessons:6,cert:false,playable:false},
+  {id:"arabic",icon:"&#128483;&#65039;",track:"Language",name:"Arabic for Hospitality",nameAr:"\u0627\u0644\u0639\u0631\u0628\u064a\u0629 \u0644\u0644\u0636\u064a\u0627\u0641\u0629",desc:"Essential Arabic for greetings, taking orders, handling complaints and emergencies.",duration:"Planned",lessons:8,cert:false,playable:false},
+  {id:"frontliner",icon:"&#11088;",track:"Service Excellence",name:"Front Liner Excellence",nameAr:"\u062a\u0645\u064a\u0632 \u0645\u0648\u0638\u0641\u064a \u0627\u0644\u0627\u0633\u062a\u0642\u0628\u0627\u0644",desc:"Customer service basics, upselling, conflict resolution and hospitality ratings.",duration:"Planned",lessons:10,cert:false,playable:false},
+  {id:"workplace",icon:"&#128188;",track:"Rights & Safety",name:"GCC Workplace Readiness",nameAr:"\u0627\u0644\u0627\u0633\u062a\u0639\u062f\u0627\u062f \u0644\u0628\u064a\u0626\u0629 \u0627\u0644\u0639\u0645\u0644",desc:"Saudi Labour Law, GOSI, workplace rights, safety and documentation.",duration:"Planned",lessons:6,cert:false,playable:false},
 ];
 
 // GATE
@@ -602,11 +601,8 @@ async function checkPass(){
     const r=await fetch("/api/auth",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:pw})});
     const d=await r.json();
     if(d.ok){login("worker");}
-    else{err.classList.add("show");btn.disabled=false;btn.textContent="Access Platform \u2192";}
-  }catch(e){
-    if(pw==="vision2030"||pw.toLowerCase()==="vision2030"){login("worker");}
-    else{err.classList.add("show");btn.disabled=false;btn.textContent="Access Platform \u2192";}
-  }
+    else{err.classList.add("show");btn.disabled=false;btn.textContent="Open Demo \u2192";}
+  }catch(e){err.classList.add("show");btn.disabled=false;btn.textContent="Open Demo";}
 }
 function quickLogin(role){if(role!=='worker'&&role!=='business')return;login(role);}
 function login(role){
@@ -622,7 +618,7 @@ function doLogout(){
   document.getElementById("gate").style.display="flex";
   document.getElementById("gate-input").value="";
   document.getElementById("gate-btn").disabled=false;
-  document.getElementById("gate-btn").textContent="Access Platform \u2192";
+  document.getElementById("gate-btn").textContent="Open Demo \u2192";
   currentUser=null; currentPage="dashboard";
 }
 
@@ -668,33 +664,33 @@ function renderDashboard(){
     const done=(u.completedLessons.barista||[]).length;
     el.innerHTML=`<div class="pg">
 <div class="wb"><div class="wb-bg"></div><div class="wb-grid"></div>
-<div class="wb-c"><div class="wb-title">${greeting}, ${u.name.split(" ")[0]}! &#128075;</div><div class="wb-sub">Continue your journey to professional excellence.</div></div>
+<div class="wb-c"><div class="wb-title">${greeting}, ${u.name.split(" ")[0]}! &#128075;</div><div class="wb-sub">Sample worker view for the pilot demo.</div></div>
 <div class="wb-kpi"><div class="big">${prog}%</div><div class="lbl">Overall Progress</div></div></div>
 <div class="stats-grid">
 <div class="stat-card gold"><span class="s-icon">&#9749;</span><div class="s-lbl">Lessons Done</div><div class="s-val">${done}</div><div class="s-meta">of 12 total</div></div>
-<div class="stat-card sage"><span class="s-icon">&#127942;</span><div class="s-lbl">Certificates</div><div class="s-val">0</div><div class="s-meta">1 available</div></div>
-<div class="stat-card sky"><span class="s-icon">&#128172;</span><div class="s-lbl">Coach Sessions</div><div class="s-val">3</div><div class="s-meta">This week</div></div>
+<div class="stat-card sage"><span class="s-icon">&#127942;</span><div class="s-lbl">Completion Records</div><div class="s-val">0</div><div class="s-meta">Sample only</div></div>
+<div class="stat-card sky"><span class="s-icon">&#128172;</span><div class="s-lbl">Phrase Practice</div><div class="s-val">3</div><div class="s-meta">This week</div></div>
 <div class="stat-card"><span class="s-icon">&#128293;</span><div class="s-lbl">Day Streak</div><div class="s-val">7</div><div class="s-meta">days in a row</div></div>
 </div>
 <div class="two-col">
-<div class="card"><div class="card-head"><div><div class="card-title">Continue Learning</div><div class="card-sub">Barista Professional Program</div></div><span class="badge bg-gold"><span class="bdot"></span>Active</span></div>
+<div class="card"><div class="card-head"><div><div class="card-title">Continue Learning</div><div class="card-sub">Barista Basics Pilot</div></div><span class="badge bg-gold"><span class="bdot"></span>Active</span></div>
 <div class="enroll-item" onclick="openCourse('barista')"><div class="ei-head"><div class="ei-title">Barista Professional</div><div class="ei-pct">${prog}%</div></div><div class="ei-meta">Next: Latte Art Basics</div><div class="prog-track"><div class="prog-fill" style="width:${prog}%"></div></div></div>
 <button class="btn btn-gold" style="width:100%;justify-content:center;margin-top:12px" onclick="openCourse('barista')">${t("continueCourse")} &rarr;</button></div>
 <div class="card"><div class="card-head"><div class="card-title">Recent Activity</div></div>
 <div class="act-item"><div class="act-dot">&#9749;</div><div><div class="act-title">Completed: Espresso Fundamentals</div><div class="act-time">2 hours ago</div></div></div>
-<div class="act-item"><div class="act-dot">&#129302;</div><div><div class="act-title">Arabic coaching session</div><div class="act-time">Yesterday</div></div></div>
+<div class="act-item"><div class="act-dot">&#129302;</div><div><div class="act-title">Arabic phrase practice</div><div class="act-time">Yesterday</div></div></div>
 <div class="act-item"><div class="act-dot">&#127757;</div><div><div class="act-title">Completed: Coffee Origins</div><div class="act-time">2 days ago</div></div></div>
 </div></div></div>`;
   } else if(u.role==="business"){
     el.innerHTML=`<div class="pg">
 <div class="wb"><div class="wb-bg"></div><div class="wb-grid"></div>
-<div class="wb-c"><div class="wb-title">${greeting}, ${u.name}! &#128075;</div><div class="wb-sub">Your team is actively training &mdash; 78% completion rate.</div></div>
-<div class="wb-kpi"><div class="big">78%</div><div class="lbl">Team Completion</div></div></div>
+<div class="wb-c"><div class="wb-title">${greeting}, ${u.name}! &#128075;</div><div class="wb-sub">Sample business view. Numbers below are not real results.</div></div>
+<div class="wb-kpi"><div class="big">78%</div><div class="lbl">Sample Completion</div></div></div>
 <div class="stats-grid">
-<div class="stat-card gold"><span class="s-icon">&#128101;</span><div class="s-lbl">Total Workers</div><div class="s-val">24</div><div class="s-meta">20 active</div></div>
-<div class="stat-card sage"><span class="s-icon">&#127942;</span><div class="s-lbl">Certified</div><div class="s-val">11</div><div class="s-meta">This month</div></div>
+<div class="stat-card gold"><span class="s-icon">&#128101;</span><div class="s-lbl">Sample Workers</div><div class="s-val">24</div><div class="s-meta">Sample data</div></div>
+<div class="stat-card sage"><span class="s-icon">&#127942;</span><div class="s-lbl">Completed Sample</div><div class="s-val">11</div><div class="s-meta">Sample data</div></div>
 <div class="stat-card sky"><span class="s-icon">&#128218;</span><div class="s-lbl">In Progress</div><div class="s-val">9</div><div class="s-meta">Enrolled</div></div>
-<div class="stat-card"><span class="s-icon">&#11088;</span><div class="s-lbl">Service Rating</div><div class="s-val">4.7</div><div class="s-meta">out of 5.0</div></div>
+<div class="stat-card"><span class="s-icon">&#11088;</span><div class="s-lbl">Sample Rating</div><div class="s-val">4.7</div><div class="s-meta">out of 5.0</div></div>
 </div>
 <div class="two-col">
 <div class="card"><div class="card-head"><div class="card-title">Team Progress</div></div>
@@ -702,23 +698,12 @@ ${[["Ahmad Hassan","Barista",88],["Maria Santos","Barista",76],["Raju Kumar","Ar
 <div class="enroll-item"><div class="ei-head"><div class="ei-title">${n}</div><div class="ei-pct">${p}%</div></div><div class="ei-meta">${c} Program</div><div class="prog-track"><div class="prog-fill${p>70?" sage":""}" style="width:${p}%"></div></div></div>`).join("")}
 </div>
 <div class="card"><div class="card-head"><div class="card-title">This Month</div></div>
-<div class="biz-stats"><div><div class="bs-lbl">Training Hours</div><div class="bs-val">147</div></div><div><div class="bs-lbl">New Certs</div><div class="bs-val">11</div></div></div>
+<div class="biz-stats"><div><div class="bs-lbl">Sample Hours</div><div class="bs-val">147</div></div><div><div class="bs-lbl">Sample Records</div><div class="bs-val">11</div></div></div>
 <div class="s-lbl" style="margin:10px 0 6px">Daily Training (7 days)</div>
 <div class="mini-chart">${[60,75,45,90,80,55,70].map(h=>`<div class="chart-b" style="height:${h}%"></div>`).join("")}</div>
 <div class="chart-lbls">${["M","T","W","T","F","S","S"].map(d=>`<span class="chart-lbl">${d}</span>`).join("")}</div>
 <button class="btn btn-gold" style="width:100%;justify-content:center;margin-top:14px" onclick="renderPage('workers')">Manage Workers &rarr;</button>
 </div></div></div>`;
-  } else {
-    el.innerHTML=`<div class="pg">
-<div class="wb"><div class="wb-bg"></div><div class="wb-grid"></div>
-<div class="wb-c"><div class="wb-title">${greeting}, Admin &#128075;</div><div class="wb-sub">Platform performance overview</div></div>
-<div class="wb-kpi"><div class="big">1,247</div><div class="lbl">Total Users</div></div></div>
-<div class="stats-grid">
-<div class="stat-card gold"><span class="s-icon">&#127970;</span><div class="s-lbl">Active Businesses</div><div class="s-val">38</div><div class="s-meta">+5 this month</div></div>
-<div class="stat-card sage"><span class="s-icon">&#128101;</span><div class="s-lbl">Active Workers</div><div class="s-val">1,209</div><div class="s-meta">78% completion</div></div>
-<div class="stat-card sky"><span class="s-icon">&#128176;</span><div class="s-lbl">Revenue (Monthly)</div><div class="s-val">68K</div><div class="s-meta">+22% vs last month</div></div>
-<div class="stat-card"><span class="s-icon">&#127942;</span><div class="s-lbl">Certs Issued</div><div class="s-val">847</div><div class="s-meta">This year</div></div>
-</div></div>`;
   }
 }
 
@@ -727,10 +712,10 @@ function renderCatalog(){
   const el=document.getElementById("catalog-view");
   document.getElementById("player").style.display="none";
   el.style.display="block";
-  el.innerHTML=`<div class="pg"><div class="pg-title">${t("courses")}</div><div class="pg-sub">4 certified programs. Barista Professional is fully playable in this demo.</div>
+  el.innerHTML=`<div class="pg"><div class="pg-title">${t("courses")}</div><div class="pg-sub">Sample course list. Only the barista sample is playable in this demo.</div>
 <div class="course-grid">${COURSES.map(c=>{
     const prog=(currentUser.progress||{})[c.id]||0;
-    return `<div class="cc" onclick="${c.playable?"openCourse('"+c.id+"')":"showToast('Coming in the full launch \u2014 available at app launch','ok')"}">
+    return `<div class="cc" onclick="${c.playable?"openCourse('"+c.id+"')":"showToast('Planned after pilot learning','ok')"}">
 <div class="cc-hero">${!c.playable?'<div class="cc-lock">Preview</div>':''}<span class="cc-icon">${c.icon}</span></div>
 <div class="cc-body"><div class="cc-track">${c.track.toUpperCase()}</div>
 <div class="cc-name">${lang==="ar"?c.nameAr:c.name}</div>
@@ -862,14 +847,14 @@ function renderQuizQ(){
     la.innerHTML=`<div class="quiz-area"><div class="quiz-eyebrow">${t("score")}</div><div class="quiz-h1">${passed?t("passed"):"Keep practising"}</div>
 <div style="display:flex;align-items:center;gap:20px;margin:20px 0"><div class="qr-ring"><div class="score">${score}/${qs.length}</div><div class="out">Correct</div></div>
 <div><div style="font-size:15px;font-weight:600;margin-bottom:4px">${Math.round((score/qs.length)*100)}% Correct</div><div style="font-size:13px;color:var(--ink3)">Pass mark: 5/${qs.length}</div></div></div>
-${passed?`<div class="qr-complete"><div class="title">&#127942; Congratulations! You passed the exam.</div><div class="sub">Your certificate is ready to download.</div></div>
+${passed?`<div class="qr-complete"><div class="title">&#127942; Good work. You passed this sample knowledge check.</div><div class="sub">This is not a certificate. Pilot assessment is done by the trainer.</div></div>
 <button class="btn btn-gold" style="margin-top:14px" onclick="openCert()">${t("viewCert")} &#127942;</button>`:
 `<button class="btn btn-outline" style="margin-top:14px" onclick="renderExam()">${t("tryAgain")}</button>`}</div>`;
     return;
   }
   const q=qs[quizQ];
   const dots=qs.map((_,i)=>`<div class="qdot${i<quizQ?" done":i===quizQ?" current":""}"></div>`).join("");
-  la.innerHTML=`<div class="quiz-area"><div class="quiz-eyebrow">Barista Certification Exam</div><div class="quiz-h1">${t("startQuiz")}</div>
+  la.innerHTML=`<div class="quiz-area"><div class="quiz-eyebrow">Barista Knowledge Check</div><div class="quiz-h1">${t("startQuiz")}</div>
 <div class="qprog"><span class="qprog-label">Question ${quizQ+1}/${qs.length}</span><div class="qprog-dots">${dots}</div></div>
 <div class="quiz-q-num">QUESTION ${quizQ+1}</div>
 <div class="quiz-q">${q.q}</div>
@@ -897,11 +882,11 @@ const phrases=[
   {ar:"\u062d\u0627\u0636\u0631",lat:"Hadir",en:"Ready / Coming up"},
   {ar:"\u0628\u0627\u0644\u0647\u0646\u0627 \u0648\u0627\u0644\u0634\u0641\u0627\u0621",lat:"Bil hana wal shifa",en:"Enjoy!"},
 ];
-let chatMsgs=[{role:"bot",text:"Marhaba! &#127462;&#127466; I\'m Layla, your AI Language Coach. Ask me how to say anything in Arabic, or pick a phrase from the list to practice!"}];
+let chatMsgs=[{role:"bot",text:"Marhaba! &#127462;&#127466; I am a sample phrase helper. Pick a phrase from the list to practice."}];
 function renderCoach(){
   const el=document.getElementById("page-coach");
   el.innerHTML=`<div class="coach-layout"><div class="chat-shell">
-<div class="chat-top"><div class="chat-av">&#129302;</div><div><div class="chat-av-name">Layla AI &mdash; Language Coach</div><div class="chat-av-status">Online</div></div></div>
+<div class="chat-top"><div class="chat-av">&#129302;</div><div><div class="chat-av-name">Sample Phrase Helper</div><div class="chat-av-status">Demo only</div></div></div>
 <div class="chat-msgs" id="chat-msgs">${buildChatHTML()}</div>
 <div class="chat-in-row"><input class="chat-in" id="chat-in" placeholder="${t("typeMsg")}" onkeypress="if(event.key==='Enter')sendChat()"><button class="chat-send" onclick="sendChat()">&#128172;</button></div>
 </div>
@@ -910,7 +895,7 @@ ${phrases.map(p=>`<div class="phrase-item" onclick="insertPhrase('${p.en}')"><di
 </div></div></div>`;
 }
 function buildChatHTML(){
-  return chatMsgs.map(m=>`<div class="mw ${m.role}"><div class="m-lbl">${m.role==="bot"?"Layla AI":"You"}</div><div class="m-bubble">${m.text}</div></div>`).join("");
+  return chatMsgs.map(m=>`<div class="mw ${m.role}"><div class="m-lbl">${m.role==="bot"?"Sample Helper":"You"}</div><div class="m-bubble">${m.text}</div></div>`).join("");
 }
 function sendChat(){
   const inp=document.getElementById("chat-in");
@@ -941,9 +926,9 @@ function insertPhrase(en){
 function renderCerts(){
   const el=document.getElementById("page-certificates");
   const prog=currentUser.progress.barista||0;
-  el.innerHTML=`<div class="pg"><div class="pg-title">${t("certificates")}</div><div class="pg-sub">Your verified professional credentials.</div>
-${prog>=100?`<div class="card"><div style="display:flex;align-items:center;gap:16px"><div style="font-size:40px">&#127942;</div><div><div class="card-title">Barista Professional Program</div><div class="card-sub">Issued April 2026 &middot; HRDF Certified &middot; QR Verified</div></div><button class="btn btn-gold" style="margin-left:auto" onclick="openCert()">${t("viewCert")}</button></div></div>`
-:`<div class="card"><div class="empty"><div class="empty-icon">&#127942;</div><div class="empty-title">No certificates yet</div><div class="empty-sub">Complete the Barista course (${prog}% done) to earn your first certificate.</div><button class="btn btn-gold" onclick="renderPage('courses')">Continue Learning &rarr;</button></div></div>`}
+  el.innerHTML=`<div class="pg"><div class="pg-title">${t("certificates")}</div><div class="pg-sub">Sample completion records only. These are not official certificates.</div>
+${prog>=100?`<div class="card"><div style="display:flex;align-items:center;gap:16px"><div style="font-size:40px">&#127942;</div><div><div class="card-title">Barista Basics Pilot</div><div class="card-sub">Sample record only. No official certification.</div></div><button class="btn btn-gold" style="margin-left:auto" onclick="openCert()">${t("viewCert")}</button></div></div>`
+:`<div class="card"><div class="empty"><div class="empty-icon">&#127942;</div><div class="empty-title">No sample record yet</div><div class="empty-sub">Complete the Barista course (${prog}% done) to see a sample completion record.</div><button class="btn btn-gold" onclick="renderPage('courses')">Continue Learning &rarr;</button></div></div>`}
 </div>`;
 }
 
@@ -954,15 +939,15 @@ function renderWorkers(){
     {name:"Ahmad Hassan",origin:"&#127988; Bangladesh",course:"Barista",prog:88,status:"active"},
     {name:"Maria Santos",origin:"&#127988; Philippines",course:"Barista",prog:76,status:"active"},
     {name:"Raju Kumar",origin:"&#127988; India",course:"Arabic",prog:55,status:"active"},
-    {name:"James Osei",origin:"&#127988; Ghana",course:"Front Liner",prog:92,status:"certified"},
+    {name:"James Osei",origin:"&#127988; Ghana",course:"Front Liner",prog:92,status:"completed"},
     {name:"Priya Nair",origin:"&#127988; India",course:"Barista",prog:41,status:"active"},
-    {name:"Sari Dewi",origin:"&#127988; Indonesia",course:"Workplace",prog:100,status:"certified"},
+    {name:"Sari Dewi",origin:"&#127988; Indonesia",course:"Workplace",prog:100,status:"completed"},
     {name:"Bijay Sharma",origin:"&#127988; Nepal",course:"Barista",prog:18,status:"pending"},
   ];
-  el.innerHTML=`<div class="pg"><div class="pg-title">${t("workers")}</div><div class="pg-sub">Manage your team training and track progress.</div>
+  el.innerHTML=`<div class="pg"><div class="pg-title">${t("workers")}</div><div class="pg-sub">Sample team view. People and progress below are sample data.</div>
 <div class="stats-grid" style="margin-bottom:20px">
 <div class="stat-card gold"><div class="s-lbl">Total</div><div class="s-val">7</div></div>
-<div class="stat-card sage"><div class="s-lbl">Certified</div><div class="s-val">2</div></div>
+<div class="stat-card sage"><div class="s-lbl">Completed Sample</div><div class="s-val">2</div></div>
 <div class="stat-card sky"><div class="s-lbl">In Progress</div><div class="s-val">4</div></div>
 <div class="stat-card"><div class="s-lbl">Pending</div><div class="s-val">1</div></div>
 </div>
@@ -970,31 +955,19 @@ function renderWorkers(){
 <thead><tr><th>Worker</th><th>Course</th><th>Progress</th><th>Status</th></tr></thead>
 <tbody>${workers.map(w=>`<tr><td><strong>${w.name}</strong><br><small style="color:var(--ink3)">${w.origin}</small></td><td>${w.course}</td>
 <td><div style="display:flex;align-items:center;gap:8px"><div class="prog-track" style="flex:1;min-width:80px"><div class="prog-fill${w.prog>=100?" sage":""}" style="width:${w.prog}%"></div></div><span style="font-family:var(--mono);font-size:11px;color:var(--ink3)">${w.prog}%</span></div></td>
-<td><span class="badge ${w.status==="certified"?"bg-sage":w.status==="active"?"bg-gold":"bg-gray"}"><span class="bdot"></span>${w.status==="certified"?"Certified":w.status==="active"?"Active":"Pending"}</span></td></tr>`).join("")}
+<td><span class="badge ${w.status==="completed"?"bg-sage":w.status==="active"?"bg-gold":"bg-gray"}"><span class="bdot"></span>${w.status==="completed"?"Completed Sample":w.status==="active"?"Active":"Pending"}</span></td></tr>`).join("")}
 </tbody></table></div></div></div>`;
 }
 
 // ANALYTICS
 function renderAnalytics(){
   const el=document.getElementById("page-analytics");
-  el.innerHTML=`<div class="pg"><div class="pg-title">${t("analytics")}</div><div class="pg-sub">Platform performance and growth metrics.</div>
+  el.innerHTML=`<div class="pg"><div class="pg-title">Sample Summary</div><div class="pg-sub">Demo only. These numbers are sample data and are not SkillBridge results.</div>
 <div class="stats-grid">
-<div class="stat-card gold"><div class="s-lbl">Revenue (SAR)</div><div class="s-val">68K</div><div class="s-meta">+22% vs last month</div></div>
-<div class="stat-card sage"><div class="s-lbl">Certificates</div><div class="s-val">847</div><div class="s-meta">+34% growth</div></div>
-<div class="stat-card sky"><div class="s-lbl">Completion Rate</div><div class="s-val">78%</div><div class="s-meta">+12% vs last month</div></div>
-<div class="stat-card"><div class="s-lbl">Satisfaction</div><div class="s-val">4.8</div><div class="s-meta">out of 5.0</div></div>
-</div>
-<div class="card"><div class="card-head"><div class="card-title">Training Growth (Workers)</div></div>
-<div style="display:flex;align-items:flex-end;gap:16px;height:120px;padding:10px 0">
-${[["Jan",18],["Feb",35],["Mar",62],["Apr",89]].map(([m,v])=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px"><div style="font-family:var(--mono);font-size:12px;color:var(--gold);font-weight:700">${v}</div><div style="width:100%;background:linear-gradient(180deg,var(--gold),var(--gold-m));border-radius:4px 4px 0 0;height:${v}px"></div><div style="font-size:11px;color:var(--ink3)">${m}</div></div>`).join("")}
-</div></div>
-<div class="three-col">
-<div class="card"><div class="card-title" style="margin-bottom:12px">Learner Origins</div>
-${[["Bangladesh","34%"],["India","28%"],["Nepal","18%"],["Philippines","12%"],["Other","8%"]].map(([c,p])=>`<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px"><span>${c}</span><strong style="color:var(--gold)">${p}</strong></div>`).join("")}</div>
-<div class="card"><div class="card-title" style="margin-bottom:12px">Top Courses</div>
-${[["&#9749; Barista","68%"],["&#128483; Arabic","19%"],["&#11088; Front Liner","9%"],["&#128188; Workplace","4%"]].map(([c,p])=>`<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px"><span>${c}</span><strong style="color:var(--gold)">${p}</strong></div>`).join("")}</div>
-<div class="card"><div class="card-title" style="margin-bottom:12px">3-Year Projections</div>
-${[["Year 1","SAR 825K"],["Year 2","SAR 3.75M"],["Year 3","SAR 11.25M"],["Break-Even","Month 4"],["Margin","85%"]].map(([l,v])=>`<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px"><span style="color:var(--ink3)">${l}</span><strong style="color:var(--gold)">${v}</strong></div>`).join("")}</div>
+<div class="stat-card gold"><div class="s-lbl">Sample Workers</div><div class="s-val">7</div><div class="s-meta">Demo data</div></div>
+<div class="stat-card sage"><div class="s-lbl">Sample Completed</div><div class="s-val">2</div><div class="s-meta">Demo data</div></div>
+<div class="stat-card sky"><div class="s-lbl">Sample In Progress</div><div class="s-val">4</div><div class="s-meta">Demo data</div></div>
+<div class="stat-card"><div class="s-lbl">Pilot Status</div><div class="s-val">Forming</div><div class="s-meta">Jeddah pilot</div></div>
 </div></div>`;
 }
 
@@ -1003,7 +976,7 @@ function openCert(){
   const u=currentUser;
   document.getElementById("cert-presents").textContent=t("certPresents");
   document.getElementById("cert-name").textContent=u.name;
-  document.getElementById("cert-body").innerHTML='Has successfully completed the <strong>Barista Professional Program</strong> on the SkillBridge Arabia platform and is hereby awarded this certificate of professional achievement.';
+  document.getElementById("cert-body").innerHTML='Sample progress in the <strong>Barista Basics Pilot</strong>. This record is for demo only and is not an official certificate.';
   const now=new Date();
   document.getElementById("cert-date").textContent=now.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
   document.getElementById("cert-id").textContent="SBA-2026-"+Math.floor(1000+Math.random()*9000);
@@ -1024,11 +997,7 @@ function setLang(l){
 function startClock(){
   const tick=()=>{ document.getElementById("tb-time").textContent=new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}); };
   tick(); setInterval(tick,60000);
-  let lc=14;
-  setInterval(()=>{
-    lc+=Math.random()<.5?1:-1; lc=Math.max(8,Math.min(22,lc));
-    const el=document.getElementById("live-ct"); if(el) el.textContent=lc+" active learners";
-  },7000);
+  const el=document.getElementById("live-ct"); if(el) el.textContent="Sample data";
 }
 
 // TOAST
